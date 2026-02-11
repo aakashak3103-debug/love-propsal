@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>my Love 💖</title>
+<style>
+body{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+#lockScreen{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff416c,#ff4b2b);
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:20px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin:5px;
+}
+
+.yes{ background:#00ff88; }
+.no{ background:#ff3333; position:absolute; }
+
+#main{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation: fall linear forwards;
+}
+
+@keyframes fall{
+0%{ transform:translateY(-10vh); opacity:1;}
+100%{ transform:translateY(100vh); opacity:0;}
+}
+
+.fire{
+position:absolute;
+width:5px;
+height:5px;
+background:yellow;
+border-radius:50%;
+}
+</style>
+</head>
+<body>
+
+<div id="lockScreen">
+<h1>Enter Secret Code 🔐</h1>
+<input type="password" id="pass" placeholder="Enter code">
+<button onclick="checkPass()">Unlock 💖</button>
+<p>Hint: 143</p>
+</div>
+
+<div id="main">
+<h1 id="countdown"></h1>
+<h2>Will You Be Mine Forever? 💍</h2>
+<button class="yes" onclick="yesClick()">Yes 😍</button>
+<button class="no" onclick="noClick()" onmouseover="move()">No 😜</button>
+<div id="msg"></div>
+</div>
+
+<audio id="music" loop>
+<source src="Sirai - Neelothi Video Song Vikram PrabhuL K Akshay Kumar Justin PrabhakaranSuresh R  7 Screen - Seven Screen Studio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPass(){
+let pass=document.getElementById("pass").value;
+if(pass==="143"){
+document.getElementById("lockScreen").style.display="none";
+document.getElementById("main").style.display="flex";
+startCountdown();
+}else{
+alert("Wrong Password 😜");
+}
+}
+
+function startCountdown(){
+let time=30;
+let cd=document.getElementById("countdown");
+let interval=setInterval(()=>{
+cd.innerHTML="Starting in "+time+" 💖";
+time--;
+if(time<0){
+clearInterval(interval);
+cd.innerHTML="";
+}
+},1000);
+}
+
+let count=0;
+let messages=[
+"Are you sure? 🥺",
+"Think again 😢",
+"I can't live without you 💔",
+"Last chance princess 👑",
+"Still I love you ❤️"
+];
+
+function move(){
+let btn=document.querySelector(".no");
+btn.style.top=Math.random()*80+"vh";
+btn.style.left=Math.random()*80+"vw";
+}
+
+function noClick(){
+if(count<messages.length){
+document.getElementById("msg").innerHTML=messages[count];
+count++;
+document.querySelector(".yes").style.transform=
+"scale("+(1+count*0.2)+")";
+}
+}
+
+function yesClick(){
+document.getElementById("music").play();
+document.body.innerHTML=
+"<h1 style='margin-top:35vh;font-size:40px;'>Yayyy 💖<br>I Love You Forever My Queen 👑😘</h1>";
+setInterval(createHeart,200);
+setInterval(firework,100);
+}
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+}
+
+function firework(){
+let fire=document.createElement("div");
+fire.className="fire";
+fire.style.top=Math.random()*100+"vh";
+fire.style.left=Math.random()*100+"vw";
+document.body.appendChild(fire);
+setTimeout(()=>{fire.remove();},500);
+}
+</script>
+
+</body>
+</html>
